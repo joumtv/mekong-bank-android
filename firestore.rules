@@ -1,0 +1,45 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function isOfficer() {
+      return signedIn() &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'officer';
+    }
+
+    // users: any signed-in user can read (needed to show a transfer recipient's name).
+    match /users/{uid} {
+      allow read: if signedIn();
+      allow create: if isOfficer();
+      allow update: if isOfficer() ||
+        (request.auth.uid == uid &&
+         !request.resource.data.diff(resource.data).affectedKeys().hasAny(['role', 'faceEnrolled', 'email']));
+    }
+
+    // face images: officers only
+    match /faces/{uid} {
+      allow read, write: if isOfficer();
+    }
+
+    // accounts: DEMO RULES. Client-side transfers must be able to update the recipient's balance.
+    // Non-officers may only change balance / nextPaymentDate (never interest rates or ownership).
+    match /accounts/{id} {
+      allow read: if signedIn();
+      allow create, delete: if isOfficer();
+      allow update: if isOfficer() ||
+        (signedIn() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['balance', 'nextPaymentDate']));
+    }
+
+    match /transactions/{id} {
+      allow read: if signedIn() && (resource.data.ownerUid == request.auth.uid || isOfficer());
+      allow create: if signedIn();
+      allow update, delete: if false;
+    }
+
+    match /branches/{id} {
+      allow read: if signedIn();
+      allow write: if isOfficer();
+    }
+  }
+}

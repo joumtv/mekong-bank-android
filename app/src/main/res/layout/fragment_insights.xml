@@ -1,0 +1,572 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F7FAF7"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <!-- Section Header -->
+        <TextView
+            style="@style/Muted"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:letterSpacing="0.05"
+            android:text="YOUR MONEY, AT A GLANCE"
+            android:textSize="11sp"
+            android:textStyle="bold" />
+
+        <TextView
+            style="@style/H1"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Spending"
+            android:textSize="28sp" />
+
+        <TextView
+            style="@style/Muted"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:text="A little clarity goes a long way."
+            android:textSize="14sp" />
+
+        <!-- Total Spent / Available Balance Card -->
+        <com.google.android.material.card.MaterialCardView
+            style="@style/Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            app:cardCornerRadius="16dp"
+            app:strokeColor="#E1EBE3">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <TextView
+                        style="@style/Muted"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentStart="true"
+                        android:layout_centerVertical="true"
+                        android:text="Available balance"
+                        android:textSize="13sp" />
+
+                    <!-- Month Selector Pill -->
+                    <TextView
+                        android:id="@+id/btnMonthPill"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentEnd="true"
+                        android:layout_centerVertical="true"
+                        android:background="@drawable/bg_rounded_square"
+                        android:backgroundTint="#EEF4EF"
+                        android:paddingHorizontal="12dp"
+                        android:paddingVertical="6dp"
+                        android:text="November ›"
+                        android:textColor="#16402D"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+                </RelativeLayout>
+
+                <TextView
+                    android:id="@+id/tvTotalSpent"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="0 ₫"
+                    android:textColor="#16402D"
+                    android:textSize="28sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvComparison"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="Across all accounts"
+                    android:textColor="#265B42"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginVertical="12dp"
+                    android:background="#E1EBE3" />
+
+                <!-- Income & Expenses Row -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <!-- Left: Income -->
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            style="@style/Muted"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Income"
+                            android:textSize="13sp" />
+
+                        <TextView
+                            android:id="@+id/tvIncomeAmount"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="0 ₫"
+                            android:textColor="#27AE60"
+                            android:textSize="18sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <!-- Right: Expenses -->
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="end"
+                        android:orientation="vertical">
+
+                        <TextView
+                            style="@style/Muted"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Expenses"
+                            android:textSize="13sp" />
+
+                        <TextView
+                            android:id="@+id/tvExpensesAmount"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="0 ₫"
+                            android:textColor="#E74C3C"
+                            android:textSize="18sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Spending Bar Chart Container -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="220dp"
+            android:layout_marginTop="24dp"
+            android:orientation="horizontal">
+
+            <!-- Y-Axis Labels -->
+            <LinearLayout
+                android:layout_width="28dp"
+                android:layout_height="170dp"
+                android:gravity="end"
+                android:orientation="vertical">
+
+                <TextView
+                    style="@style/Muted"
+                    android:layout_width="wrap_content"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:text="8m"
+                    android:textSize="10sp" />
+
+                <TextView
+                    style="@style/Muted"
+                    android:layout_width="wrap_content"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:text="6m"
+                    android:textSize="10sp" />
+
+                <TextView
+                    style="@style/Muted"
+                    android:layout_width="wrap_content"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:text="4m"
+                    android:textSize="10sp" />
+
+                <TextView
+                    style="@style/Muted"
+                    android:layout_width="wrap_content"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:text="2m"
+                    android:textSize="10sp" />
+            </LinearLayout>
+
+            <!-- Chart Columns & X-Axis -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginStart="8dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <!-- Bars Area -->
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="170dp">
+
+                    <!-- Background Grid Line -->
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_alignParentBottom="true"
+                        android:layout_marginBottom="1dp"
+                        android:background="#E1EBE3" />
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_alignParentBottom="true"
+                        android:layout_marginBottom="85dp"
+                        android:background="#F0F5F1" />
+
+                    <!-- Bars Layout -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:gravity="bottom"
+                        android:orientation="horizontal">
+
+                        <!-- Bar 1 -->
+                        <View android:id="@+id/bar1" android:layout_width="0dp" android:layout_height="30dp" android:layout_marginHorizontal="2dp" android:layout_weight="1" android:background="@drawable/bg_rounded_square" android:backgroundTint="#C8E6C9" />
+                        <!-- Bar 2 -->
+                        <View android:id="@+id/bar2" android:layout_width="0dp" android:layout_height="50dp" android:layout_marginHorizontal="2dp" android:layout_weight="1" android:background="@drawable/bg_rounded_square" android:backgroundTint="#C8E6C9" />
+                        <!-- Bar 3 -->
+                        <View android:id="@+id/bar3" android:layout_width="0dp" android:layout_height="40dp" android:layout_marginHorizontal="2dp" android:layout_weight="1" android:background="@drawable/bg_rounded_square" android:backgroundTint="#C8E6C9" />
+                        <!-- Bar 4 -->
+                        <View android:id="@+id/bar4" android:layout_width="0dp" android:layout_height="70dp" android:layout_marginHorizontal="2dp" android:layout_weight="1" android:background="@drawable/bg_rounded_square" android:backgroundTint="#C8E6C9" />
+                        <!-- Bar 5 -->
+                        <View android:id="@+id/bar5" android:layout_width="0dp" android:layout_height="55dp" android:layout_marginHorizontal="2dp" android:layout_weight="1" android:background="@drawable/bg_rounded_square" android:backgroundTint="#C8E6C9" />
+                        <!-- Bar 6 -->
+                        <View android:id="@+id/bar6" android:layout_width="0dp" android:layout_height="80dp" android:layout_marginHorizontal="2dp" android:layout_weight="1" android:background="@drawable/bg_rounded_square" android:backgroundTint="#C8E6C9" />
+                        <!-- Bar 7 -->
+                        <View android:id="@+id/bar7" android:layout_width="0dp" android:layout_height="65dp" android:layout_marginHorizontal="2dp" android:layout_weight="1" android:background="@drawable/bg_rounded_square" android:backgroundTint="#C8E6C9" />
+                        <!-- Bar 8 -->
+                        <View android:id="@+id/bar8" android:layout_width="0dp" android:layout_height="48dp" android:layout_marginHorizontal="2dp" android:layout_weight="1" android:background="@drawable/bg_rounded_square" android:backgroundTint="#C8E6C9" />
+                        <!-- Bar 9 -->
+                        <View android:id="@+id/bar9" android:layout_width="0dp" android:layout_height="72dp" android:layout_marginHorizontal="2dp" android:layout_weight="1" android:background="@drawable/bg_rounded_square" android:backgroundTint="#C8E6C9" />
+                        <!-- Bar 10 -->
+                        <View android:id="@+id/bar10" android:layout_width="0dp" android:layout_height="60dp" android:layout_marginHorizontal="2dp" android:layout_weight="1" android:background="@drawable/bg_rounded_square" android:backgroundTint="#C8E6C9" />
+                        <!-- Bar 11 -->
+                        <View android:id="@+id/bar11" android:layout_width="0dp" android:layout_height="100dp" android:layout_marginHorizontal="2dp" android:layout_weight="1" android:background="@drawable/bg_rounded_square" android:backgroundTint="#0D472B" />
+                        <!-- Bar 12 -->
+                        <View android:id="@+id/bar12" android:layout_width="0dp" android:layout_height="75dp" android:layout_marginHorizontal="2dp" android:layout_weight="1" android:background="@drawable/bg_rounded_square" android:backgroundTint="#C8E6C9" />
+                    </LinearLayout>
+                </RelativeLayout>
+
+                <!-- X-Axis Labels -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:orientation="horizontal">
+
+                    <TextView style="@style/Muted" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="01 Nov" android:textSize="10sp" />
+                    <TextView style="@style/Muted" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="08 Nov" android:textSize="10sp" />
+                    <TextView style="@style/Muted" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="15 Nov" android:textSize="10sp" />
+                    <TextView style="@style/Muted" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="22 Nov" android:textSize="10sp" />
+                    <TextView style="@style/Muted" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="30 Nov" android:textSize="10sp" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- WHERE IT GOES Section Header -->
+        <TextView
+            style="@style/Muted"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="28dp"
+            android:letterSpacing="0.05"
+            android:text="WHERE IT GOES"
+            android:textSize="11sp"
+            android:textStyle="bold" />
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp">
+
+            <TextView
+                style="@style/H2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentStart="true"
+                android:layout_centerVertical="true"
+                android:text="By category"
+                android:textSize="20sp" />
+
+            <TextView
+                style="@style/Muted"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:text="This month"
+                android:textSize="13sp" />
+        </RelativeLayout>
+
+        <!-- Categories List -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:orientation="vertical">
+
+            <!-- Category 1: Food & drink -->
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingVertical="12dp">
+
+                <TextView
+                    android:id="@+id/iconFood"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:layout_alignParentStart="true"
+                    android:layout_centerVertical="true"
+                    android:background="@drawable/bg_rounded_square"
+                    android:backgroundTint="#FCE8D5"
+                    android:gravity="center"
+                    android:drawableStart="@drawable/ic_food"
+                    android:paddingStart="10dp" />
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="14dp"
+                    android:layout_toEndOf="@id/iconFood"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Food &amp; drink"
+                        android:textColor="#16402D"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvPctFood"
+                        style="@style/Muted"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="0% of spending"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tvAmtFood"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentEnd="true"
+                    android:layout_centerVertical="true"
+                    android:text="0 ₫"
+                    android:textColor="#16402D"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+            </RelativeLayout>
+
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#E8F0E9" />
+
+            <!-- Category 2: Transport -->
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingVertical="12dp">
+
+                <TextView
+                    android:id="@+id/iconTransport"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:layout_alignParentStart="true"
+                    android:layout_centerVertical="true"
+                    android:background="@drawable/bg_rounded_square"
+                    android:backgroundTint="#D8EAF7"
+                    android:gravity="center"
+                    android:drawableStart="@drawable/ic_transport"
+                    android:paddingStart="10dp" />
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="14dp"
+                    android:layout_toEndOf="@id/iconTransport"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Transport"
+                        android:textColor="#16402D"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvPctTransport"
+                        style="@style/Muted"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="0% of spending"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tvAmtTransport"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentEnd="true"
+                    android:layout_centerVertical="true"
+                    android:text="0 ₫"
+                    android:textColor="#16402D"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+            </RelativeLayout>
+
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#E8F0E9" />
+
+            <!-- Category 3: Shopping -->
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingVertical="12dp">
+
+                <TextView
+                    android:id="@+id/iconShopping"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:layout_alignParentStart="true"
+                    android:layout_centerVertical="true"
+                    android:background="@drawable/bg_rounded_square"
+                    android:backgroundTint="#DFF2E1"
+                    android:gravity="center"
+                    android:drawableStart="@drawable/ic_shopping"
+                    android:paddingStart="10dp" />
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="14dp"
+                    android:layout_toEndOf="@id/iconShopping"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Shopping"
+                        android:textColor="#16402D"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvPctShopping"
+                        style="@style/Muted"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="0% of spending"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tvAmtShopping"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentEnd="true"
+                    android:layout_centerVertical="true"
+                    android:text="0 ₫"
+                    android:textColor="#16402D"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+            </RelativeLayout>
+
+            <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#E8F0E9" />
+
+            <!-- Category 4: Bills & home -->
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingVertical="12dp">
+
+                <TextView
+                    android:id="@+id/iconBills"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:layout_alignParentStart="true"
+                    android:layout_centerVertical="true"
+                    android:background="@drawable/bg_rounded_square"
+                    android:backgroundTint="#EBE0F7"
+                    android:gravity="center"
+                    android:drawableStart="@drawable/ic_home_category"
+                    android:paddingStart="10dp" />
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="14dp"
+                    android:layout_toEndOf="@id/iconBills"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Bills &amp; home"
+                        android:textColor="#16402D"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvPctBills"
+                        style="@style/Muted"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="0% of spending"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tvAmtBills"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentEnd="true"
+                    android:layout_centerVertical="true"
+                    android:text="0 ₫"
+                    android:textColor="#16402D"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+            </RelativeLayout>
+        </LinearLayout>
+
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

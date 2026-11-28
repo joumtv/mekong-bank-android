@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent" android:layout_height="match_parent">
+    <androidx.fragment.app.FragmentContainerView android:id="@+id/map"
+        android:name="com.google.android.gms.maps.SupportMapFragment"
+        android:layout_width="match_parent" android:layout_height="match_parent" />
+    <com.google.android.material.card.MaterialCardView style="@style/Card" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:layout_gravity="bottom" android:layout_margin="16dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="16dp">
+            <TextView android:id="@+id/tvNearest" style="@style/H2" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:text="Finding nearest branch…" />
+            <TextView android:id="@+id/tvDetail" style="@style/Muted" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:layout_marginTop="4dp" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="12dp" android:orientation="horizontal">
+                <Button android:id="@+id/btnNearest" style="@style/Btn" android:layout_width="0dp" android:layout_height="48dp"
+                    android:layout_weight="1" android:text="Nearest branch" />
+                <Button android:id="@+id/btnAll" style="@style/BtnSoft" android:layout_width="0dp" android:layout_height="48dp"
+                    android:layout_weight="1" android:layout_marginStart="8dp" android:text="All branches" />
+            </LinearLayout>
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+</FrameLayout>

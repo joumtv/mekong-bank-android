@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent" android:layout_height="wrap_content">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="20dp">
+        <Spinner android:id="@+id/spType" android:layout_width="match_parent" android:layout_height="48dp" />
+        <com.google.android.material.textfield.TextInputLayout  style="@style/Field" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="12dp" android:hint="Account name">
+            <com.google.android.material.textfield.TextInputEditText android:id="@+id/etAccName" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:inputType="textCapSentences" />
+        </com.google.android.material.textfield.TextInputLayout>
+        <com.google.android.material.textfield.TextInputLayout android:id="@+id/tilBalance" style="@style/Field" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="12dp" android:hint="Initial balance (VND)">
+            <com.google.android.material.textfield.TextInputEditText android:id="@+id/etBalance" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:inputType="number" />
+        </com.google.android.material.textfield.TextInputLayout>
+        <LinearLayout android:id="@+id/groupSaving" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:visibility="gone">
+        <com.google.android.material.textfield.TextInputLayout  style="@style/Field" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="12dp" android:hint="Interest rate (% per year)">
+            <com.google.android.material.textfield.TextInputEditText android:id="@+id/etSaveRate" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:inputType="numberDecimal" />
+        </com.google.android.material.textfield.TextInputLayout>
+        </LinearLayout>
+        <LinearLayout android:id="@+id/groupLoan" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:visibility="gone">
+        <com.google.android.material.textfield.TextInputLayout  style="@style/Field" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="12dp" android:hint="Loan amount (VND)">
+            <com.google.android.material.textfield.TextInputEditText android:id="@+id/etPrincipal" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:inputType="number" />
+        </com.google.android.material.textfield.TextInputLayout>
+        <com.google.android.material.textfield.TextInputLayout  style="@style/Field" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="12dp" android:hint="Interest rate (% per year)">
+            <com.google.android.material.textfield.TextInputEditText android:id="@+id/etLoanRate" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:inputType="numberDecimal" />
+        </com.google.android.material.textfield.TextInputLayout>
+        <com.google.android.material.textfield.TextInputLayout  style="@style/Field" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="12dp" android:hint="Term (months)">
+            <com.google.android.material.textfield.TextInputEditText android:id="@+id/etTerm" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:inputType="number" />
+        </com.google.android.material.textfield.TextInputLayout>
+            <Spinner android:id="@+id/spFreq" android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginTop="8dp" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

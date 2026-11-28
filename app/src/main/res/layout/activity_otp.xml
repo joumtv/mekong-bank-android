@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F7FAF7"
+    android:gravity="center_vertical"
+    android:orientation="vertical"
+    android:padding="24dp">
+
+    <TextView
+        style="@style/H1"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Verify it's you" />
+
+    <TextView
+        android:id="@+id/tvDesc"
+        style="@style/Muted"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:text="Enter the 6-digit code we sent you." />
+
+    <!-- 6 OTP Boxes Row -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:gravity="center"
+        android:orientation="horizontal">
+
+        <EditText
+            android:id="@+id/otp1"
+            android:layout_width="45dp"
+            android:layout_height="56dp"
+            android:layout_marginHorizontal="4dp"
+            android:background="@drawable/bg_rounded_square"
+            android:backgroundTint="@color/white"
+            android:gravity="center"
+            android:importantForAutofill="no"
+            android:inputType="number"
+            android:maxLength="1"
+            android:textColor="#16402D"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <EditText
+            android:id="@+id/otp2"
+            android:layout_width="45dp"
+            android:layout_height="56dp"
+            android:layout_marginHorizontal="4dp"
+            android:background="@drawable/bg_rounded_square"
+            android:backgroundTint="@color/white"
+            android:gravity="center"
+            android:importantForAutofill="no"
+            android:inputType="number"
+            android:maxLength="1"
+            android:textColor="#16402D"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <EditText
+            android:id="@+id/otp3"
+            android:layout_width="45dp"
+            android:layout_height="56dp"
+            android:layout_marginHorizontal="4dp"
+            android:background="@drawable/bg_rounded_square"
+            android:backgroundTint="@color/white"
+            android:gravity="center"
+            android:importantForAutofill="no"
+            android:inputType="number"
+            android:maxLength="1"
+            android:textColor="#16402D"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <EditText
+            android:id="@+id/otp4"
+            android:layout_width="45dp"
+            android:layout_height="56dp"
+            android:layout_marginHorizontal="4dp"
+            android:background="@drawable/bg_rounded_square"
+            android:backgroundTint="@color/white"
+            android:gravity="center"
+            android:importantForAutofill="no"
+            android:inputType="number"
+            android:maxLength="1"
+            android:textColor="#16402D"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <EditText
+            android:id="@+id/otp5"
+            android:layout_width="45dp"
+            android:layout_height="56dp"
+            android:layout_marginHorizontal="4dp"
+            android:background="@drawable/bg_rounded_square"
+            android:backgroundTint="@color/white"
+            android:gravity="center"
+            android:importantForAutofill="no"
+            android:inputType="number"
+            android:maxLength="1"
+            android:textColor="#16402D"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <EditText
+            android:id="@+id/otp6"
+            android:layout_width="45dp"
+            android:layout_height="56dp"
+            android:layout_marginHorizontal="4dp"
+            android:background="@drawable/bg_rounded_square"
+            android:backgroundTint="@color/white"
+            android:gravity="center"
+            android:importantForAutofill="no"
+            android:inputType="number"
+            android:maxLength="1"
+            android:textColor="#16402D"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/tvTimer"
+        style="@style/Muted"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp" />
+
+    <Button
+        android:id="@+id/btnVerify"
+        style="@style/Btn"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:layout_marginTop="16dp"
+        android:text="Confirm" />
+
+    <Button
+        android:id="@+id/btnResend"
+        style="@style/BtnSoft"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:layout_marginTop="8dp"
+        android:enabled="false"
+        android:text="Resend code" />
+
+    <ProgressBar
+        android:id="@+id/progress"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="12dp"
+        android:visibility="gone" />
+</LinearLayout>

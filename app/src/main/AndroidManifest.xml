@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+
+    <application
+        android:allowBackup="false"
+        android:label="Mekong Bank"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Mekong">
+
+        <meta-data
+            android:name="com.google.android.geo.API_KEY"
+            android:value="${MAPS_API_KEY}" />
+
+        <activity android:name=".ui.common.LoginActivity" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Customer -->
+        <activity android:name=".ui.customer.MainActivity" android:exported="false" />
+        <activity android:name=".ui.customer.AccountDetailActivity" android:exported="false" />
+        <activity android:name=".ui.customer.TransferActivity" android:exported="false" />
+        <activity android:name=".ui.customer.ServiceActivity" android:exported="false" />
+        <activity android:name=".ui.customer.HistoryActivity" android:exported="false" />
+        <activity android:name=".ui.customer.ScanQrActivity" android:exported="false" />
+        <activity android:name=".ui.customer.NotificationsActivity" android:exported="false" />
+        <activity android:name=".ui.customer.VnPayActivity" android:exported="false" />
+
+        <!-- Shared security screens -->
+        <activity android:name=".ui.common.OtpActivity" android:exported="false" />
+        <activity android:name=".ui.common.EkycActivity" android:exported="false" />
+
+        <!-- Officer -->
+        <activity android:name=".ui.officer.OfficerMainActivity" android:exported="false" />
+        <activity android:name=".ui.officer.CreateCustomerActivity" android:exported="false" />
+        <activity android:name=".ui.officer.CustomerDetailActivity" android:exported="false" />
+    </application>
+</manifest>

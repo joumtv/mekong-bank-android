@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent" android:layout_height="match_parent">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="20dp">
+        <TextView android:id="@+id/tvName" style="@style/H1" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <TextView android:id="@+id/tvNumber" style="@style/Muted" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+        <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="16dp" app:cardBackgroundColor="@color/green" app:cardCornerRadius="20dp" app:cardElevation="0dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:padding="20dp">
+                <TextView android:id="@+id/tvBigLabel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="#CFE5D6" />
+                <TextView android:id="@+id/tvBig" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp" android:textColor="@color/white" android:textSize="30sp" android:textStyle="bold" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <com.google.android.material.card.MaterialCardView style="@style/Card" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:layout_marginTop="12dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:padding="16dp">
+                <TextView android:id="@+id/tvInfo1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="@color/green_dark" />
+                <TextView android:id="@+id/tvInfo2" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp" android:textColor="@color/green_dark" />
+                <TextView android:id="@+id/tvInfo3" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp" android:textColor="@color/green_dark" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="12dp" android:orientation="horizontal">
+            <Button android:id="@+id/btnDeposit" style="@style/Btn" android:layout_width="0dp" android:layout_height="52dp"
+                android:layout_weight="1" android:text="Deposit" />
+            <Button android:id="@+id/btnWithdraw" style="@style/BtnSoft" android:layout_width="0dp" android:layout_height="52dp"
+                android:layout_weight="1" android:layout_marginStart="8dp" android:text="Withdraw" />
+        </LinearLayout>
+        <Button android:id="@+id/btnPayLoan" style="@style/Btn" android:layout_width="match_parent" android:layout_height="52dp"
+            android:layout_marginTop="12dp" android:text="Pay installment" android:visibility="gone" />
+        <TextView style="@style/H2" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="24dp" android:text="Recent transactions" />
+        <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvTxns" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:nestedScrollingEnabled="false" />
+        <Button android:id="@+id/btnHistory" style="@style/BtnSoft" android:layout_width="match_parent" android:layout_height="52dp"
+            android:layout_marginTop="8dp" android:text="View full history" />
+    </LinearLayout>
+</ScrollView>
