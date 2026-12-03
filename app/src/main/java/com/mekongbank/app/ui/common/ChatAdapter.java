@@ -29,6 +29,16 @@ public class ChatAdapter extends RecyclerView.Adapter<ChatAdapter.VH> {
         notifyItemInserted(items.size() - 1);
     }
 
+    public void setItems(List<ChatMsg> list) {
+        items.clear();
+        if (list != null) items.addAll(list);
+        notifyDataSetChanged();
+    }
+
+    public List<ChatMsg> getItems() {
+        return items;
+    }
+
     public int last() { return items.size() - 1; }
 
     @NonNull @Override

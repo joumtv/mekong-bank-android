@@ -17,6 +17,7 @@ import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
+import com.mekongbank.app.R;
 import com.mekongbank.app.databinding.FragmentProfileBinding;
 import com.mekongbank.app.databinding.SheetConfirmLogoutBinding;
 import com.mekongbank.app.databinding.SheetEditProfileBinding;
@@ -136,13 +137,36 @@ public class ProfileFragment extends Fragment {
     private void showSecurityDialog() {
         AppUser u = Session.user;
         boolean verified = u != null && u.faceEnrolled;
-        new MaterialAlertDialogBuilder(requireContext())
+        MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(requireContext())
                 .setTitle("Security & Privacy")
+                .setIcon(R.drawable.ic_shield)
                 .setMessage(verified ?
-                        "✓ Identity verified via eKYC biometrics.\nPasscode & 2FA active." :
-                        "Identity not yet verified with eKYC biometrics.\nPlease visit a branch to complete face enrollment.")
-                .setPositiveButton("OK", null)
-                .show();
+                        "✓ Identity verified via eKYC biometrics.\n\nPasscode & 2FA active and fully secured." :
+                        "Identity not yet verified with eKYC biometrics.\n\nPlease visit a branch to complete face enrollment and verify your identity.");
+
+        if (verified) {
+            builder.setPositiveButton("OK", null);
+        } else {
+            builder.setPositiveButton("Find nearest branches", (dialog, which) -> {
+                dialog.dismiss();
+                if (requireActivity() instanceof MainActivity) {
+                    ((MainActivity) requireActivity()).handleAction("branches");
+                }
+            });
+            builder.setNegativeButton("Cancel", null);
+        }
+        androidx.appcompat.app.AlertDialog dialog = builder.create();
+        dialog.setOnShowListener(d -> {
+            android.widget.Button posBtn = dialog.getButton(androidx.appcompat.app.AlertDialog.BUTTON_POSITIVE);
+            if (posBtn != null) {
+                posBtn.setTextColor(requireContext().getColor(R.color.green_dark));
+            }
+            android.widget.Button negBtn = dialog.getButton(androidx.appcompat.app.AlertDialog.BUTTON_NEGATIVE);
+            if (negBtn != null) {
+                negBtn.setTextColor(requireContext().getColor(R.color.green_dark));
+            }
+        });
+        dialog.show();
     }
 
     @Override

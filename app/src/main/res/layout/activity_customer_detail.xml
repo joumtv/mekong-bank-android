@@ -135,6 +135,15 @@
             android:layout_marginTop="16dp"
             android:text="Save customer data" />
 
+        <Button
+            android:id="@+id/btnToggleUserLock"
+            style="@style/BtnSoft"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="8dp"
+            android:text="Lock login access"
+            android:textColor="#C0392B" />
+
         <!-- ACCOUNTS Section Header -->
         <TextView
             style="@style/Muted"

@@ -41,8 +41,24 @@ public class AccountDetailActivity extends AppCompatActivity {
 
         b.rvTxns.setLayoutManager(new LinearLayoutManager(this));
         b.rvTxns.setAdapter(adapter);
-        b.btnDeposit.setOnClickListener(v -> { if (account != null) Dialogs.moneyDialog(this, account, true); });
-        b.btnWithdraw.setOnClickListener(v -> { if (account != null) Dialogs.moneyDialog(this, account, false); });
+        b.btnDeposit.setOnClickListener(v -> {
+            if (account != null) {
+                if (account.locked) {
+                    Toast.makeText(this, "This account is locked / frozen by the bank", Toast.LENGTH_SHORT).show();
+                    return;
+                }
+                Dialogs.moneyDialog(this, account, true);
+            }
+        });
+        b.btnWithdraw.setOnClickListener(v -> {
+            if (account != null) {
+                if (account.locked) {
+                    Toast.makeText(this, "This account is locked / frozen by the bank", Toast.LENGTH_SHORT).show();
+                    return;
+                }
+                Dialogs.moneyDialog(this, account, false);
+            }
+        });
         b.btnPayLoan.setOnClickListener(v -> payInstallment());
         b.btnHistory.setOnClickListener(v -> startActivity(new Intent(this, HistoryActivity.class)
                 .putExtra(HistoryActivity.EXTRA_ACCOUNT, id)));
@@ -69,7 +85,7 @@ public class AccountDetailActivity extends AppCompatActivity {
 
     private void bind(Account a) {
         b.tvName.setText(a.name);
-        b.tvNumber.setText(a.typeLabel() + " · " + a.id);
+        b.tvNumber.setText(a.typeLabel() + " · " + a.id + (a.locked ? " · [LOCKED]" : ""));
         switch (a.type) {
             case Account.SAVING:
                 b.tvBigLabel.setText("Balance");

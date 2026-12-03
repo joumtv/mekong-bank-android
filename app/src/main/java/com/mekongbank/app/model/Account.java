@@ -23,6 +23,7 @@ public class Account {
     public String payFrequency;            // "monthly" | "biweekly"
     public long nextPaymentDate;           // millis
     public long createdAt;
+    public boolean locked;                 // true if frozen/locked by bank officer
 
     public long monthlyProfit() {
         return Math.round(balance * interestRate / 100.0 / 12.0);

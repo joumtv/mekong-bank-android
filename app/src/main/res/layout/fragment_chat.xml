@@ -1,8 +1,32 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical">
-    <TextView style="@style/H1" android:layout_width="wrap_content" android:layout_height="wrap_content"
-        android:layout_margin="20dp" android:text="Assistant" />
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingHorizontal="20dp"
+        android:paddingTop="20dp"
+        android:paddingBottom="12dp">
+
+        <TextView
+            style="@style/H1"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentStart="true"
+            android:layout_centerVertical="true"
+            android:text="Assistant" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnHistory"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            android:text="History"
+            android:textColor="@color/green_dark"
+            android:textSize="14sp" />
+    </RelativeLayout>
     <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvChat" android:layout_width="match_parent"
         android:layout_height="0dp" android:layout_weight="1" android:paddingHorizontal="12dp" android:clipToPadding="false" />
     <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content"

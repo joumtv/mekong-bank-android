@@ -10,6 +10,8 @@
 
     <application
         android:allowBackup="false"
+        android:icon="@drawable/ic_launcher_bank"
+        android:roundIcon="@drawable/ic_launcher_bank"
         android:label="Mekong Bank"
         android:supportsRtl="true"
         android:theme="@style/Theme.Mekong">

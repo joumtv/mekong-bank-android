@@ -17,21 +17,31 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.google.android.material.chip.Chip;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.firebase.firestore.ListenerRegistration;
 import com.mekongbank.app.R;
 import com.mekongbank.app.data.Repo;
 import com.mekongbank.app.databinding.ActivityMainBinding;
 import com.mekongbank.app.databinding.SheetChatBinding;
+import com.mekongbank.app.databinding.SheetChatHistoryBinding;
 import com.mekongbank.app.model.AppUser;
 import com.mekongbank.app.model.ChatMsg;
+import com.mekongbank.app.model.ChatSession;
 import com.mekongbank.app.model.Txn;
 import com.mekongbank.app.ui.common.ChatAdapter;
+import com.mekongbank.app.ui.common.ChatHistoryAdapter;
 import com.mekongbank.app.util.ChatBot;
+import com.mekongbank.app.util.ChatHistoryManager;
 import com.mekongbank.app.util.Fmt;
+import com.mekongbank.app.util.NotificationHelper;
 import com.mekongbank.app.util.NotificationPrefs;
 import com.mekongbank.app.util.Session;
 
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
+import java.util.Locale;
 
 /** Customer shell: bottom navigation hosting Home, Cards, Pay, Insights, Profile. */
 public class MainActivity extends AppCompatActivity {
@@ -106,6 +116,9 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
+    private final java.util.Set<String> notifiedTxIds = new java.util.HashSet<>();
+    private boolean initialLoadDone = false;
+
     private void updateNotificationBadge(List<Txn> list) {
         long lastViewed = NotificationPrefs.getLastViewed(this);
         int unread = 0;
@@ -113,7 +126,15 @@ public class MainActivity extends AppCompatActivity {
             if (t.timestamp > lastViewed) {
                 unread++;
             }
+            if (initialLoadDone && t.id != null && !notifiedTxIds.contains(t.id) && t.timestamp > System.currentTimeMillis() - 20000) {
+                notifiedTxIds.add(t.id);
+                String title = t.amount > 0 ? "Money Received!" : "Transaction Processed";
+                String body = (t.title != null ? t.title : "Transaction") + ": " + (t.amount > 0 ? "+" : "") + Fmt.vnd(t.amount);
+                NotificationHelper.showTxnNotification(this, title, body);
+            }
+            if (t.id != null) notifiedTxIds.add(t.id);
         }
+        initialLoadDone = true;
         if (b != null && b.header.tvNotifBadge != null) {
             if (unread > 0) {
                 b.header.tvNotifBadge.setVisibility(View.VISIBLE);
@@ -164,26 +185,96 @@ public class MainActivity extends AppCompatActivity {
         sb.rvChat.setLayoutManager(lm);
         sb.rvChat.setAdapter(adapter);
 
-        String name = Session.user == null ? "" : Fmt.firstName(Session.user.fullName);
-        adapter.add(ChatMsg.bot("Hi " + name + "! Ask me to pay a bill, top up your phone, show this month's transactions, or find a branch."));
+        final boolean[] viewingPastChat = {false};
+
+        Runnable startNewChat = () -> {
+            saveChatSession(adapter, viewingPastChat[0]);
+            viewingPastChat[0] = false;
+            sb.btnHistory.setText("History");
+            adapter.setItems(new ArrayList<>());
+            String name = Session.user == null ? "" : Fmt.firstName(Session.user.fullName);
+            adapter.add(ChatMsg.bot("Hi " + name + "! Ask me to pay a bill, top up your phone, show this month's transactions, or find a branch."));
+        };
+
+        startNewChat.run();
+
+        sb.btnHistory.setOnClickListener(x -> {
+            if (viewingPastChat[0]) {
+                startNewChat.run();
+            } else {
+                showHistoryDialog(adapter, viewingPastChat, sb);
+            }
+        });
 
         for (String q : new String[]{"Pay electricity bill", "Top up my phone", "This month's transactions", "Nearest branch"}) {
             Chip chip = new Chip(this);
             chip.setText(q);
-            chip.setOnClickListener(x -> sendChatMsg(sb, adapter, q));
+            chip.setOnClickListener(x -> sendChatMsg(sb, adapter, q, viewingPastChat));
             sb.chips.addView(chip);
         }
 
         sb.btnSend.setOnClickListener(x -> {
             String t = String.valueOf(sb.etMsg.getText()).trim();
-            if (!t.isEmpty()) { sb.etMsg.setText(""); sendChatMsg(sb, adapter, t); }
+            if (!t.isEmpty()) { sb.etMsg.setText(""); sendChatMsg(sb, adapter, t, viewingPastChat); }
         });
 
-        sb.btnClose.setOnClickListener(x -> dialog.dismiss());
+        sb.btnClose.setOnClickListener(x -> {
+            saveChatSession(adapter, viewingPastChat[0]);
+            dialog.dismiss();
+        });
+
+        dialog.setOnDismissListener(d -> saveChatSession(adapter, viewingPastChat[0]));
         dialog.show();
     }
 
-    private void sendChatMsg(SheetChatBinding sb, ChatAdapter adapter, String text) {
+    private void showHistoryDialog(ChatAdapter adapter, boolean[] viewingPastChat, SheetChatBinding sb) {
+        List<ChatSession> sessions = ChatHistoryManager.getSessions(this);
+        if (sessions.isEmpty()) {
+            Toast.makeText(this, "No previous chat history", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        SheetChatHistoryBinding hb = SheetChatHistoryBinding.inflate(getLayoutInflater());
+        BottomSheetDialog historyDialog = new BottomSheetDialog(this);
+        historyDialog.setContentView(hb.getRoot());
+
+        hb.rvHistory.setLayoutManager(new LinearLayoutManager(this));
+        hb.rvHistory.setAdapter(new ChatHistoryAdapter(sessions, selected -> {
+            historyDialog.dismiss();
+            viewingPastChat[0] = true;
+            sb.btnHistory.setText("New Chat");
+            adapter.setItems(selected.messages);
+            Toast.makeText(this, "Viewing past chat: " + selected.title, Toast.LENGTH_SHORT).show();
+        }));
+
+        hb.btnClose.setOnClickListener(v -> historyDialog.dismiss());
+        historyDialog.show();
+    }
+
+    private void saveChatSession(ChatAdapter adapter, boolean viewingPastChat) {
+        if (viewingPastChat) return;
+        List<ChatMsg> msgs = adapter != null ? adapter.getItems() : null;
+        if (msgs != null && msgs.size() > 1) {
+            String title = "Chat Session";
+            for (ChatMsg m : msgs) {
+                if (m.fromUser) {
+                    title = m.text;
+                    if (title.length() > 30) title = title.substring(0, 30) + "...";
+                    break;
+                }
+            }
+            if (!title.equals("Chat Session")) {
+                ChatSession session = new ChatSession(String.valueOf(System.currentTimeMillis()), title, System.currentTimeMillis(), new ArrayList<>(msgs));
+                ChatHistoryManager.saveSession(this, session);
+            }
+        }
+    }
+
+    private void sendChatMsg(SheetChatBinding sb, ChatAdapter adapter, String text, boolean[] viewingPastChat) {
+        if (viewingPastChat[0]) {
+            viewingPastChat[0] = false;
+            sb.btnHistory.setText("History");
+        }
         adapter.add(ChatMsg.user(text));
         sb.rvChat.scrollToPosition(adapter.last());
         ChatBot.reply(text, m -> {

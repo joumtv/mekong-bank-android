@@ -9,8 +9,6 @@ public final class Session {
     private Session() {}
     public static AppUser user;
     public static String primaryAccountId;
-    public static String officerEmail;
-    public static String officerPassword;
 
     public static String getHeaderName() {
         if (user != null && user.fullName != null && !user.fullName.isEmpty()) {

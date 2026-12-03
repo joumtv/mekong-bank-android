@@ -54,11 +54,13 @@ public class LoginActivity extends AppCompatActivity {
                     Toast.makeText(LoginActivity.this, "Account does not exist or profile not found.", Toast.LENGTH_LONG).show();
                     return;
                 }
-                Session.user = u;
-                if (u.isOfficer()) {
-                    Session.officerEmail = String.valueOf(b.etEmail.getText()).trim();
-                    Session.officerPassword = String.valueOf(b.etPassword.getText());
+                if (u.locked) {
+                    busy(false);
+                    FirebaseAuth.getInstance().signOut();
+                    Toast.makeText(LoginActivity.this, "Your account has been locked by the bank.", Toast.LENGTH_LONG).show();
+                    return;
                 }
+                Session.user = u;
                 Class<?> target = u.isOfficer() ? OfficerMainActivity.class : MainActivity.class;
                 startActivity(new Intent(LoginActivity.this, target));
                 finish();

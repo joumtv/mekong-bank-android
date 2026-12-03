@@ -3,6 +3,7 @@ package com.mekongbank.app.util;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Color;
+import android.net.Uri;
 import android.view.View;
 
 import com.google.zxing.BarcodeFormat;
@@ -59,7 +60,14 @@ public final class QrUtil {
             int width = bitmap.getWidth();
             int height = bitmap.getHeight();
             int[] pixels = new int[width * height];
-            bitmap.getPixels(pixels, 0, width, 0, 0, width, height);
+            try {
+                bitmap.getPixels(pixels, 0, width, 0, 0, width, height);
+            } catch (IllegalArgumentException e) {
+                Bitmap mutableBmp = bitmap.copy(Bitmap.Config.ARGB_8888, false);
+                if (mutableBmp == null) return null;
+                mutableBmp.getPixels(pixels, 0, width, 0, 0, width, height);
+                bitmap = mutableBmp;
+            }
 
             LuminanceSource source = new RGBLuminanceSource(width, height, pixels);
             BinaryBitmap binaryBitmap = new BinaryBitmap(new HybridBinarizer(source));
@@ -82,7 +90,13 @@ public final class QrUtil {
             int width = scaled.getWidth();
             int height = scaled.getHeight();
             int[] pixels = new int[width * height];
-            scaled.getPixels(pixels, 0, width, 0, 0, width, height);
+            try {
+                scaled.getPixels(pixels, 0, width, 0, 0, width, height);
+            } catch (IllegalArgumentException e) {
+                Bitmap mutableBmp = scaled.copy(Bitmap.Config.ARGB_8888, false);
+                if (mutableBmp == null) return null;
+                mutableBmp.getPixels(pixels, 0, width, 0, 0, width, height);
+            }
             LuminanceSource source = new RGBLuminanceSource(width, height, pixels);
             BinaryBitmap binaryBitmap = new BinaryBitmap(new HybridBinarizer(source));
             Result result = new MultiFormatReader().decode(binaryBitmap);
@@ -95,12 +109,23 @@ public final class QrUtil {
     public static String parseAccount(String scanned) {
         if (scanned == null) return null;
 
-        // 1. Check custom URI schema
+        // 1. Check custom URI schema or URL parameters (e.g., account= or vnp_...)
         if (scanned.contains("account=")) {
             int start = scanned.indexOf("account=") + 8;
             int end = scanned.indexOf("&", start);
             if (end == -1) end = scanned.length();
             return scanned.substring(start, end).trim();
+        }
+
+        if (scanned.contains("vnp_") || scanned.contains("vnpayment")) {
+            try {
+                Uri uri = Uri.parse(scanned);
+                String orderInfo = uri.getQueryParameter("vnp_OrderInfo");
+                if (orderInfo != null) {
+                    Matcher matcher = Pattern.compile("\\b\\d{6,16}\\b").matcher(orderInfo);
+                    if (matcher.find()) return matcher.group();
+                }
+            } catch (Exception ignored) {}
         }
 
         // 2. Parse EMVCo / VietQR / VNPay QR payload

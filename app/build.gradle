@@ -20,6 +20,8 @@ android {
         manifestPlaceholders = [MAPS_API_KEY: localProps.getProperty('MAPS_API_KEY', '')]
         buildConfigField "String", "MAPS_API_KEY", "\"${localProps.getProperty('MAPS_API_KEY', '')}\""
         buildConfigField "String", "GEMINI_API_KEY", "\"${localProps.getProperty('GEMINI_API_KEY', '')}\""
+        buildConfigField "String", "VNP_TMN_CODE", "\"${localProps.getProperty('VNP_TMN_CODE', '')}\""
+        buildConfigField "String", "VNP_HASH_SECRET", "\"${localProps.getProperty('VNP_HASH_SECRET', '')}\""
     }
     buildFeatures {
         viewBinding true

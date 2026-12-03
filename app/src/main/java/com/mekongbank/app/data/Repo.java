@@ -50,7 +50,11 @@ public final class Repo {
 
     public static void getUser(String uid, Callback<AppUser> cb) {
         db().collection("users").document(uid).get()
-                .addOnSuccessListener(d -> cb.onSuccess(d.toObject(AppUser.class)))
+                .addOnSuccessListener(d -> {
+                    AppUser u = d.toObject(AppUser.class);
+                    if (u == null) cb.onError("User profile not found. Ask a bank officer to set up your account.");
+                    else cb.onSuccess(u);
+                })
                 .addOnFailureListener(e -> cb.onError(msg(e)));
     }
 
@@ -68,48 +72,50 @@ public final class Repo {
         updateProfile(uid, name, phone, null, cb);
     }
 
+    public static void updateUserLock(String uid, boolean locked, Callback<Void> cb) {
+        db().collection("users").document(uid).update("locked", locked)
+                .addOnSuccessListener(v -> cb.onSuccess(null))
+                .addOnFailureListener(e -> cb.onError(msg(e)));
+    }
+
     public static void listCustomers(Callback<List<AppUser>> cb) {
         db().collection("users").whereEqualTo("role", "customer").get()
                 .addOnSuccessListener(s -> cb.onSuccess(s.toObjects(AppUser.class)))
                 .addOnFailureListener(e -> cb.onError(msg(e)));
     }
 
-    public static void createCustomer(Context ctx, String name, String phone, String email, String pass, long openingBalance, Callback<String> cb) {
-        String offEmail = Session.officerEmail;
-        String offPass = Session.officerPassword;
-
-        FirebaseAuth.getInstance().createUserWithEmailAndPassword(email, pass)
-                .addOnSuccessListener(auth -> {
-                    if (auth.getUser() == null) {
-                        cb.onError("Authentication failed");
-                        return;
-                    }
-                    String uid = auth.getUser().getUid();
-                    AppUser u = new AppUser();
-                    u.id = uid;
-                    u.fullName = name;
-                    u.phone = phone;
-                    u.email = email;
-                    u.role = "customer";
-                    u.createdAt = System.currentTimeMillis();
-
-                    db().collection("users").document(uid).set(u)
-                            .addOnSuccessListener(v -> {
-                                Account a = newAccount(uid, Account.CHECKING, "Everyday account");
-                                a.balance = openingBalance;
-                                saveAccount(a, new Callback<Void>() {
-                                    @Override public void onSuccess(Void r) {
-                                        if (offEmail != null && offPass != null && !offEmail.isEmpty() && !offPass.isEmpty()) {
-                                            FirebaseAuth.getInstance().signInWithEmailAndPassword(offEmail, offPass)
-                                                    .addOnSuccessListener(res -> cb.onSuccess(uid))
-                                                    .addOnFailureListener(e -> cb.onSuccess(uid));
-                                        } else {
-                                            cb.onSuccess(uid);
-                                        }
-                                    }
-                                    @Override public void onError(String m) { cb.onError(m); }
-                                });
-                            })
+    /**
+     * Officer creates a customer. A secondary FirebaseApp is used so that creating the new Auth user
+     * does not sign the officer out (and the officer's password never has to be kept in memory).
+     */
+    public static void createCustomer(Context ctx, String name, String phone, String email, String pass,
+                                      Account initialAccount, Callback<String> cb) {
+        com.google.firebase.FirebaseApp secondary;
+        try {
+            secondary = com.google.firebase.FirebaseApp.getInstance("officer-create");
+        } catch (IllegalStateException e) {
+            secondary = com.google.firebase.FirebaseApp.initializeApp(ctx.getApplicationContext(),
+                    com.google.firebase.FirebaseApp.getInstance().getOptions(), "officer-create");
+        }
+        FirebaseAuth auth2 = FirebaseAuth.getInstance(secondary);
+        auth2.createUserWithEmailAndPassword(email, pass)
+                .addOnSuccessListener(r -> {
+                    if (r.getUser() == null) { cb.onError("Authentication failed"); return; }
+                    String uid = r.getUser().getUid();
+                    auth2.signOut();
+                    Map<String, Object> u = new HashMap<>();
+                    u.put("fullName", name);
+                    u.put("email", email);
+                    u.put("phone", phone);
+                    u.put("role", "customer");
+                    u.put("faceEnrolled", false);
+                    u.put("createdAt", System.currentTimeMillis());
+                    Account acc = initialAccount != null ? initialAccount : newAccount(uid, Account.CHECKING, "Everyday account");
+                    acc.ownerUid = uid;
+                    WriteBatch batch = db().batch();
+                    batch.set(db().collection("users").document(uid), u);
+                    batch.set(db().collection("accounts").document(acc.id), acc);
+                    batch.commit().addOnSuccessListener(v -> cb.onSuccess(uid))
                             .addOnFailureListener(e -> cb.onError(msg(e)));
                 })
                 .addOnFailureListener(e -> cb.onError(msg(e)));
@@ -146,9 +152,16 @@ public final class Repo {
                 .addOnFailureListener(e -> cb.onError(msg(e)));
     }
 
+    public static void updateAccountLock(String accountId, boolean locked, Callback<Void> cb) {
+        db().collection("accounts").document(accountId).update("locked", locked)
+                .addOnSuccessListener(v -> cb.onSuccess(null))
+                .addOnFailureListener(e -> cb.onError(msg(e)));
+    }
+
     public static Account newAccount(String uid, String type, String name) {
         Account a = new Account();
-        a.id = String.valueOf(1000000000L + com.google.firebase.firestore.FieldValue.serverTimestamp().hashCode() % 900000000L).replace("-", "").substring(0, 10);
+        a.id = String.format(java.util.Locale.US, "%010d",
+                java.util.concurrent.ThreadLocalRandom.current().nextLong(1_000_000_000L, 10_000_000_000L));
         a.ownerUid = uid;
         a.type = type;
         a.name = name;

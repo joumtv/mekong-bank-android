@@ -286,11 +286,11 @@
                     android:layout_marginTop="8dp"
                     android:orientation="horizontal">
 
-                    <TextView style="@style/Muted" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="01 Nov" android:textSize="10sp" />
-                    <TextView style="@style/Muted" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="08 Nov" android:textSize="10sp" />
-                    <TextView style="@style/Muted" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="15 Nov" android:textSize="10sp" />
-                    <TextView style="@style/Muted" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="22 Nov" android:textSize="10sp" />
-                    <TextView style="@style/Muted" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="30 Nov" android:textSize="10sp" />
+                    <TextView android:id="@+id/tvX1" style="@style/Muted" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="01 Nov" android:textSize="10sp" />
+                    <TextView android:id="@+id/tvX2" style="@style/Muted" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="08 Nov" android:textSize="10sp" />
+                    <TextView android:id="@+id/tvX3" style="@style/Muted" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="15 Nov" android:textSize="10sp" />
+                    <TextView android:id="@+id/tvX4" style="@style/Muted" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="22 Nov" android:textSize="10sp" />
+                    <TextView android:id="@+id/tvX5" style="@style/Muted" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="30 Nov" android:textSize="10sp" />
                 </LinearLayout>
             </LinearLayout>
         </LinearLayout>

@@ -12,6 +12,7 @@ public class AppUser {
     public String role;
     public boolean faceEnrolled;
     public long createdAt;
+    public boolean locked;
 
     @Exclude
     public boolean isOfficer() { return "officer".equals(role); }

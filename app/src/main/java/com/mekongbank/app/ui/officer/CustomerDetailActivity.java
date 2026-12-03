@@ -22,6 +22,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.firebase.firestore.ListenerRegistration;
+import com.mekongbank.app.R;
 import com.mekongbank.app.data.Repo;
 import com.mekongbank.app.databinding.ActivityCustomerDetailBinding;
 import com.mekongbank.app.databinding.DialogAddAccountBinding;
@@ -74,6 +75,26 @@ public class CustomerDetailActivity extends AppCompatActivity {
                 b.etName.setText(u.fullName);
                 b.etPhone.setText(u.phone);
                 b.tvFace.setText(u.faceEnrolled ? "✓ Face registered (eKYC)" : "Face not registered yet");
+
+                if (u.locked) {
+                    b.btnToggleUserLock.setText("Account Locked (Cannot Login)");
+                    b.btnToggleUserLock.setTextColor(getColor(android.R.color.white));
+                    b.btnToggleUserLock.setBackgroundTintList(android.content.res.ColorStateList.valueOf(getColor(android.R.color.holo_red_dark)));
+                } else {
+                    b.btnToggleUserLock.setText("Active (Tap to Lock Account)");
+                    b.btnToggleUserLock.setTextColor(getColor(R.color.green_dark));
+                    b.btnToggleUserLock.setBackgroundTintList(android.content.res.ColorStateList.valueOf(getColor(R.color.green_light)));
+                }
+
+                b.btnToggleUserLock.setOnClickListener(v -> Repo.updateUserLock(uid, !u.locked, new Repo.Callback<Void>() {
+                    @Override public void onSuccess(Void r) {
+                        Toast.makeText(CustomerDetailActivity.this, u.locked ? "Account login unlocked" : "Account locked (login disabled)", Toast.LENGTH_SHORT).show();
+                        load();
+                    }
+                    @Override public void onError(String m) {
+                        Toast.makeText(CustomerDetailActivity.this, m, Toast.LENGTH_LONG).show();
+                    }
+                }));
             }
             @Override public void onError(String m) { Toast.makeText(CustomerDetailActivity.this, m, Toast.LENGTH_LONG).show(); }
         });
@@ -109,6 +130,16 @@ public class CustomerDetailActivity extends AppCompatActivity {
                 cm.setPrimaryClip(ClipData.newPlainText("Account Number", a.id));
                 Toast.makeText(this, "Account number copied", Toast.LENGTH_SHORT).show();
             }
+        });
+
+        sb.tvAccountStatus.setText(a.locked ? "Locked / Frozen" : "Active");
+        sb.tvAccountStatus.setTextColor(getColor(a.locked ? android.R.color.holo_red_dark : R.color.green_dark));
+        sb.layoutAccountStatus.setOnClickListener(v -> {
+            dialog.dismiss();
+            Repo.updateAccountLock(a.id, !a.locked, new Repo.Callback<Void>() {
+                @Override public void onSuccess(Void r) { Toast.makeText(CustomerDetailActivity.this, "Account status updated", Toast.LENGTH_SHORT).show(); }
+                @Override public void onError(String m) { Toast.makeText(CustomerDetailActivity.this, m, Toast.LENGTH_LONG).show(); }
+            });
         });
 
         if (Account.SAVING.equals(a.type)) {

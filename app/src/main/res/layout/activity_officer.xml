@@ -1,23 +1,74 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:tools="http://schemas.android.com/tools"
-    android:layout_width="match_parent" android:layout_height="match_parent">
-    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical">
-        <com.google.android.material.appbar.MaterialToolbar android:id="@+id/toolbar" android:layout_width="match_parent"
-            android:layout_height="?attr/actionBarSize" android:background="@color/white" app:title="Officer console" />
-        <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
-            android:orientation="vertical" android:padding="16dp">
-            <com.google.android.material.textfield.TextInputLayout style="@style/Field" android:layout_width="match_parent"
-                android:layout_height="wrap_content" android:hint="Search customers">
-                <com.google.android.material.textfield.TextInputEditText android:id="@+id/etSearch" android:layout_width="match_parent"
-                    android:layout_height="wrap_content" android:inputType="text" />
-            </com.google.android.material.textfield.TextInputLayout>
-            <TextView android:id="@+id/tvEmpty" style="@style/Muted" android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:layout_marginTop="24dp" android:gravity="center" android:text="No customers yet. Tap + to create one." android:visibility="gone" />
-            <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvCustomers" android:layout_width="match_parent"
-                android:layout_height="match_parent" android:layout_marginTop="8dp" />
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F7FAF7"
+    android:orientation="vertical">
+
+    <!-- Top Header -->
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/white"
+        android:paddingHorizontal="20dp"
+        android:paddingVertical="16dp">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentStart="true"
+            android:layout_centerVertical="true"
+            android:orientation="vertical">
+
+            <TextView
+                style="@style/H1"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Officer Console"
+                android:textColor="#16402D"
+                android:textSize="22sp" />
+
+            <TextView
+                style="@style/Muted"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Mekong Bank Teller &amp; Management"
+                android:textSize="13sp" />
         </LinearLayout>
-    </LinearLayout>
-    <com.google.android.material.floatingactionbutton.FloatingActionButton android:id="@+id/fabAdd"
-        android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="bottom|end"
-        android:layout_margin="20dp" android:contentDescription="New customer" app:srcCompat="@android:drawable/ic_input_add" />
-</FrameLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnLogout"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            android:text="Logout"
+            android:textColor="#C0392B"
+            android:textSize="14sp" />
+    </RelativeLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="#E1EBE3" />
+
+    <!-- Fragment Container -->
+    <FrameLayout
+        android:id="@+id/officerContainer"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <!-- Bottom Navigation Bar -->
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/officerBottomNav"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/white"
+        app:itemIconTint="@color/green_dark"
+        app:itemTextColor="@color/green_dark"
+        app:menu="@menu/officer_bottom_menu" />
+
+</LinearLayout>

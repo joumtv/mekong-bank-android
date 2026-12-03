@@ -50,7 +50,7 @@ public class PayFragment extends Fragment {
                     case "water": iconRes = R.drawable.ic_water; break;
                     case "flight": iconRes = R.drawable.ic_flight; break;
                     case "movie": iconRes = R.drawable.ic_movie; break;
-                    case "hotel": iconRes = R.drawable.ic_wifi; break;
+                    case "hotel": iconRes = R.drawable.ic_hotel; break;
                     case "shop": iconRes = R.drawable.ic_shopping; break;
                     default: iconRes = R.drawable.ic_mobile; break;
                 }

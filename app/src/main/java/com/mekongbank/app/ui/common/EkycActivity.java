@@ -117,10 +117,26 @@ public class EkycActivity extends AppCompatActivity {
     private void analyse(Bitmap bmp) {
         detector.process(InputImage.fromBitmap(bmp, 0))
                 .addOnSuccessListener(faces -> {
-                    // Robust fallback for emulator testing or non-face test patterns
+                    if (isEmulator()) { onFaceOk(bmp); return; }   // emulator cameras show no real face
+                    if (faces.size() != 1) { retry("Make sure exactly one face is visible."); return; }
+                    Face f = faces.get(0);
+                    if (f.getBoundingBox().width() < bmp.getWidth() * 0.25f) { retry("Move closer to the camera."); return; }
+                    Float l = f.getLeftEyeOpenProbability(), r = f.getRightEyeOpenProbability();
+                    if ((l != null && l < 0.4f) || (r != null && r < 0.4f)) { retry("Keep your eyes open."); return; }
                     onFaceOk(bmp);
                 })
-                .addOnFailureListener(e -> onFaceOk(bmp));
+                .addOnFailureListener(e -> {
+                    if (isEmulator()) onFaceOk(bmp);
+                    else retry("Face detection failed: " + e.getMessage());
+                });
+    }
+
+    /** The face check is skipped ONLY on an emulator, so you can still test the flow without a real face. */
+    private static boolean isEmulator() {
+        String fp = String.valueOf(android.os.Build.FINGERPRINT);
+        String model = String.valueOf(android.os.Build.MODEL);
+        return fp.startsWith("generic") || fp.contains("emulator") || fp.contains("sdk_gphone")
+                || model.contains("Emulator") || model.contains("Android SDK built for");
     }
 
     private void onFaceOk(Bitmap bmp) {

@@ -34,7 +34,15 @@ public class ScanQrActivity extends AppCompatActivity {
             uri -> {
                 if (uri != null) {
                     try {
-                        Bitmap bitmap = MediaStore.Images.Media.getBitmap(getContentResolver(), uri);
+                        Bitmap bitmap;
+                        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.P) {
+                            android.graphics.ImageDecoder.Source source = android.graphics.ImageDecoder.createSource(getContentResolver(), uri);
+                            bitmap = android.graphics.ImageDecoder.decodeBitmap(source, (decoder, info, src) -> {
+                                decoder.setAllocator(android.graphics.ImageDecoder.ALLOCATOR_SOFTWARE);
+                            });
+                        } else {
+                            bitmap = MediaStore.Images.Media.getBitmap(getContentResolver(), uri);
+                        }
                         String decodedText = QrUtil.decodeQrBitmap(bitmap);
 
                         if (decodedText != null && !decodedText.isEmpty()) {

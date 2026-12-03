@@ -63,6 +63,27 @@ public class InsightsFragment extends Fragment {
     private void updateMonthPillLabel() {
         String monthName = new SimpleDateFormat("MMMM", Locale.US).format(selectedCal.getTime());
         b.btnMonthPill.setText(monthName + " ›");
+
+        // Update X-axis labels based on selected month
+        Calendar cal = (Calendar) selectedCal.clone();
+        cal.set(Calendar.DAY_OF_MONTH, 1);
+        SimpleDateFormat df = new SimpleDateFormat("dd MMM", Locale.US);
+
+        String d1 = df.format(cal.getTime());
+        cal.set(Calendar.DAY_OF_MONTH, 8);
+        String d2 = df.format(cal.getTime());
+        cal.set(Calendar.DAY_OF_MONTH, 15);
+        String d3 = df.format(cal.getTime());
+        cal.set(Calendar.DAY_OF_MONTH, 22);
+        String d4 = df.format(cal.getTime());
+        cal.set(Calendar.DAY_OF_MONTH, cal.getActualMaximum(Calendar.DAY_OF_MONTH));
+        String d5 = df.format(cal.getTime());
+
+        b.tvX1.setText(d1);
+        b.tvX2.setText(d2);
+        b.tvX3.setText(d3);
+        b.tvX4.setText(d4);
+        b.tvX5.setText(d5);
     }
 
     private void showMonthPicker() {

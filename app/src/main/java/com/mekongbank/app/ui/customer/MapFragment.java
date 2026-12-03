@@ -220,7 +220,12 @@ public class MapFragment extends Fragment implements OnMapReadyCallback {
             return;
         }
         LatLng from = new LatLng(me.getLatitude(), me.getLongitude());
-        b.tvDetail.setText(km(distance(target)) + " away · " + target.address);
+
+        float distMeters = distance(target);
+        int estMinutes = distMeters > 0 ? Math.max(1, Math.round((distMeters / 1000f) / 4.8f * 60f)) : 0;
+        String instantInfo = estMinutes > 0 ? String.format(Locale.US, "Walk %s · ~%d min", km(distMeters), estMinutes) : km(distMeters) + " away";
+        b.tvDetail.setText(instantInfo + " · " + target.address);
+
         try { map.animateCamera(CameraUpdateFactory.newLatLngBounds(new LatLngBounds.Builder().include(from).include(to).build(), 160)); }
         catch (IllegalStateException ignored) { }
         fetchWalkingRoute(from, to, target, routeSeq);
@@ -275,7 +280,6 @@ public class MapFragment extends Fragment implements OnMapReadyCallback {
     private void drawFallback(LatLng from, LatLng to, int seq) {
         runOnUi(seq, () -> {
             routeLine = map.addPolyline(new PolylineOptions().add(from, to).width(8f).color(Color.GRAY));
-            b.tvDetail.setText(b.tvDetail.getText() + " · (enable Routes API for the walking route)");
         });
     }
 
